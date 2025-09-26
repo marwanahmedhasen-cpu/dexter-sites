@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dexter Morgan — Tonight</title>
+  <style>
+    :root{
+      --accent: #b10e0e;
+      --muted: #cfcfcf;
+    }
+
+    body{
+      margin:0;
+      font-family: Segoe UI, sans-serif;
+      background: linear-gradient(180deg,#050505 0%, #0f0f12 100%);
+      color:var(--muted);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    main{ text-align:center; max-width:900px; }
+
+    img{
+      max-width:90%;
+      height:auto;
+      border-radius:12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.6);
+    }
+
+    .hidden{ display:none; }
+
+    .reveal-table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+      background:rgba(255,255,255,0.03);
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 8px 30px rgba(0,0,0,0.5);
+    }
+    .reveal-table thead th{
+      color:white;
+      font-size:1.4rem;
+      padding:12px;
+      background:linear-gradient(90deg, rgba(177,14,14,0.4), rgba(20,20,20,0.2));
+    }
+    .reveal-table td{ padding:16px; vertical-align:top; }
+    .reveal-table img{ width:100%; border-radius:8px; }
+
+    .textcell{ text-align:left; color:#ddd; }
+    .textcell h2{ color:white; margin:0 0 8px 0; }
+    .quote{ font-style:italic; color:#ffcccc; margin:8px 0; }
+
+    button{
+      margin-top:20px;
+      padding:14px 30px;
+      font-size:1.1rem;
+      font-weight:bold;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(90deg, #c21b1b, #6a0606);
+      color:white;
+      cursor:pointer;
+      box-shadow:0 8px 25px rgba(194,27,27,0.3);
+      transition:transform .2s, box-shadow .3s;
+    }
+    button:hover{
+      transform:scale(1.05);
+      box-shadow:0 14px 35px rgba(194,27,27,0.5);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Dexter intro -->
+    <div id="introWrap">
+      <img id="introImg" src="dexter_intro.jpg" alt="Dexter holding a knife">
+    </div>
+
+    <!-- Trinity table (hidden at first) -->
+    <div id="revealWrap" class="hidden">
+      <table class="reveal-table">
+        <thead>
+          <tr><th colspan="2">Tonight Is The Night</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="width:45%">
+              <img id="trinityImg" src="trinity_killer.jpg" alt="Trinity Killer">
+            </td>
+            <td class="textcell">
+              <h2>Arthur Mitchell (The Trinity Killer)</h2>
+              <p class="quote">"Do you know what happens when you cross me?"</p>
+              <p>A chilling adversary. Dexter faces his darkest mirror.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Action button -->
+    <button id="actionBtn">Tonight Is the Night</button>
+  </main>
+
+  <!-- Sounds (replace with your own files) -->
+  <audio id="introSound" src="intro_sound.mp3"></audio>
+  <audio id="revealSound" src="reveal_sound.mp3"></audio>
+
+  <script>
+    const btn = document.getElementById("actionBtn");
+    const introWrap = document.getElementById("introWrap");
+    const revealWrap = document.getElementById("revealWrap");
+    const introSound = document.getElementById("introSound");
+    const revealSound = document.getElementById("revealSound");
+
+    // Optional: play intro sound when page loads
+    // window.addEventListener("load", () => introSound.play().catch(()=>{}));
+
+    btn.addEventListener("click", () => {
+      introWrap.classList.add("hidden");
+      revealWrap.classList.remove("hidden");
+
+      revealSound.currentTime = 0;
+      revealSound.play().catch(()=>{});
+
+      // Optionally hide button after click
+      btn.style.display = "none";
+    });
+  </script>
+</body>
+</html>
+
